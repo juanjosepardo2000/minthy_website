@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos — Minthy S.A.S</title>
+    <meta name="description" content="Conoce los productos de Minthy: Minthy Med, Minthy Gym, Minthy Discotecas y Minthy Restaurantes.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .producto-section {
+            padding: 100px 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .producto-hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+        .producto-hero-grid.reverse { direction: rtl; }
+        .producto-hero-grid.reverse > * { direction: ltr; }
+        .producto-img-wrap {
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+        .producto-img-wrap img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+        .producto-img-wrap:hover img { transform: scale(1.04); }
+        .producto-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(8,47,54,0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+        .producto-content { display: flex; flex-direction: column; gap: 20px; }
+        .producto-num {
+            font-size: 64px;
+            font-weight: 800;
+            font-family: 'Outfit', sans-serif;
+            color: rgba(27,197,189,0.12);
+            line-height: 1;
+            letter-spacing: -3px;
+        }
+        .producto-content h2 {
+            font-size: 38px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            line-height: 1.2;
+            margin-top: -20px;
+        }
+        .producto-content h2 span { color: var(--accent); }
+        .producto-content p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.85;
+        }
+        .feature-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(27,197,189,0.1);
+            border: 1px solid rgba(27,197,189,0.25);
+            color: var(--teal-light);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .chip svg { color: var(--accent); }
+        .producto-divider {
+            border: none;
+            border-top: 1px solid var(--border-color);
+            margin: 0 80px;
+            max-width: 1240px;
+        }
+        @media (max-width: 1024px) {
+            .producto-section { padding: 80px 50px; }
+            .producto-hero-grid { grid-template-columns: 1fr; gap: 50px; direction: ltr !important; }
+            .producto-img-wrap img { height: 340px; }
+            .producto-num { font-size: 48px; }
+            .producto-content h2 { font-size: 30px; }
+            .producto-divider { margin: 0 50px; }
+        }
+        @media (max-width: 768px) {
+            .producto-section { padding: 60px 24px; }
+            .producto-divider { margin: 0 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <section class="hero-with-bg" style="background-image: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); min-height: 60vh;">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">Portafolio de Productos</div>
+            <h1>Cuatro productos, <span>un propósito</span></h1>
+            <p>Cada producto Minthy nace de una necesidad real y se construye con tecnología de vanguardia para generar impacto tangible.</p>
+        </div>
+    </section>
+
+    <!-- MINTHY MED -->
+    <section id="minthy-med" class="producto-section">
+        <div class="producto-hero-grid">
+            <div class="producto-img-wrap">
+                <span class="producto-badge">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    Salud Digital
+                </span>
+                <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Minthy Med — Telemedicina">
+            </div>
+            <div class="producto-content">
+                <div class="producto-num">01</div>
+                <h2>Minthy <span>Med</span></h2>
+                <p>Plataforma integral de telemedicina que cubre el ciclo completo de atención médica remota. Nació con una misión clara: hacer la atención médica más fácil, más cómoda y más humana para el paciente y el profesional de salud.</p>
+                <p>Minthy Med integra consultas médicas virtuales, adquisición de signos vitales mediante dispositivos IoT médico para el triaje previo, generación y firma digital de recetas médicas, coordinación con farmacias aliadas para envío de medicamentos a domicilio, y toma de muestras de laboratorio en casa con resultados que llegan directamente al médico.</p>
+                <div class="feature-chips">
+                    <span class="chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 10l-4 4l6 6l4-16l-18 7l4 2l2 5l2-4"/></svg>Consultas Virtuales</span>
+                    <span class="chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>IoT Médico</span>
+                    <span class="chip">Recetas Digitales</span>
+                    <span class="chip">Farmacia Aliada</span>
+                    <span class="chip">Lab en Casa</span>
+                    <span class="chip">IA Clínica</span>
+                </div>
+                <a href="contacto.html" class="btn-primary" style="width:fit-content; margin-top:8px;">Solicitar demo →</a>
+            </div>
+        </div>
+    </section>
+
+    <hr class="producto-divider">
+
+    <!-- MINTHY GYM -->
+    <section id="minthy-gym" class="producto-section">
+        <div class="producto-hero-grid reverse">
+            <div class="producto-img-wrap">
+                <span class="producto-badge">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                    Fitness & Bienestar
+                </span>
+                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Minthy Gym — Bienestar universitario">
+            </div>
+            <div class="producto-content">
+                <div class="producto-num">02</div>
+                <h2>Minthy <span>Gym</span></h2>
+                <p>Plataforma digital de bienestar diseñada especialmente para estudiantes universitarios. Nació de una pregunta sencilla pero poderosa: ¿cómo podemos ayudar a los estudiantes a cuidar su salud de manera constante, motivada y acompañada, sin que se sienta una obligación?</p>
+                <p>La respuesta está en una aplicación que combina tecnología inteligente con un diseño pensado en las personas. No es simplemente una app de ejercicios; es un compañero de entrenamiento que guía, reconoce el esfuerzo y celebra cada avance, por pequeño que sea.</p>
+                <div class="feature-chips">
+                    <span class="chip">Entrenamiento Guiado</span>
+                    <span class="chip">Seguimiento de Progreso</span>
+                    <span class="chip">Gamificación</span>
+                    <span class="chip">IA Adaptativa</span>
+                    <span class="chip">Comunidad</span>
+                </div>
+                <a href="contacto.html" class="btn-primary" style="width:fit-content; margin-top:8px;">Solicitar demo →</a>
+            </div>
+        </div>
+    </section>
+
+    <hr class="producto-divider">
+
+    <!-- MINTHY DISCOTECAS -->
+    <section id="minthy-discotecas" class="producto-section">
+        <div class="producto-hero-grid">
+            <div class="producto-img-wrap">
+                <span class="producto-badge">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    Entretenimiento
+                </span>
+                <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Minthy Discotecas">
+            </div>
+            <div class="producto-content">
+                <div class="producto-num">03</div>
+                <h2>Minthy <span>Discotecas</span></h2>
+                <p>Aplicación móvil para iOS y Android que permite a grupos de clientes gestionar su consumo de forma digital mediante un código QR grupal, facilitando la realización de pedidos desde la mesa.</p>
+                <p>Diseñada para centros de entretenimiento como discotecas y bares, simplifica la gestión de consumo grupal, la división de cuenta entre los integrantes del grupo y el pago ágil en caja, eliminando fricciones y mejorando la experiencia del cliente.</p>
+                <div class="feature-chips">
+                    <span class="chip">QR Grupal</span>
+                    <span class="chip">Pedidos desde la Mesa</span>
+                    <span class="chip">División de Cuenta</span>
+                    <span class="chip">Pago Digital</span>
+                    <span class="chip">iOS & Android</span>
+                </div>
+                <a href="contacto.html" class="btn-primary" style="width:fit-content; margin-top:8px;">Solicitar demo →</a>
+            </div>
+        </div>
+    </section>
+
+    <hr class="producto-divider">
+
+    <!-- MINTHY RESTAURANTES -->
+    <section id="minthy-restaurantes" class="producto-section">
+        <div class="producto-hero-grid reverse">
+            <div class="producto-img-wrap">
+                <span class="producto-badge">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+                    Gestión & Operaciones
+                </span>
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Minthy Restaurantes">
+            </div>
+            <div class="producto-content">
+                <div class="producto-num">04</div>
+                <h2>Minthy <span>Restaurantes</span></h2>
+                <p>Solución integral para la gestión y administración de restaurantes. Diseñada para optimizar cada proceso operativo del establecimiento, desde la toma de pedidos hasta la gestión de inventario y análisis de ventas.</p>
+                <p>Minthy Restaurantes permite a los propietarios y administradores tomar decisiones informadas en tiempo real, mejorar la experiencia del cliente y aumentar la eficiencia operativa con tecnología accesible y fácil de implementar.</p>
+                <div class="feature-chips">
+                    <span class="chip">Gestión de Pedidos</span>
+                    <span class="chip">Control de Inventario</span>
+                    <span class="chip">Reportes en Tiempo Real</span>
+                    <span class="chip">Menú Digital</span>
+                    <span class="chip">Facturación</span>
+                </div>
+                <a href="contacto.html" class="btn-primary" style="width:fit-content; margin-top:8px;">Solicitar demo →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section-contactanos">
+        <h2>¿Listo para transformar tu negocio?</h2>
+        <p>Agenda una demostración personalizada y descubre cómo Minthy puede ayudarte.</p>
+        <a href="contacto.html" class="cta-btn">Solicitar Demo</a>
+    </section>
+
+    <script src="script.js"></script>
+    <script src="menu.js"></script>
+    <script src="footer.js"></script>
+    <script src="whatsapp.js"></script>
+</body>
+</html>

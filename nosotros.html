@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros — Minthy S.A.S</title>
+    <meta name="description" content="Conoce a Minthy S.A.S, una empresa nacida para humanizar la tecnología en salud, fitness y automatización.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Estilos específicos de nosotros */
+        .story-section {
+            padding: 100px 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+            margin-bottom: 100px;
+        }
+        .story-grid.reverse { direction: rtl; }
+        .story-grid.reverse > * { direction: ltr; }
+        .story-img {
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+        .story-img img {
+            width: 100%;
+            height: 460px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+        .story-img:hover img { transform: scale(1.04); }
+        .story-content h2 {
+            font-size: 38px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .story-content h2 span { color: var(--accent); }
+        .story-content p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.85;
+            margin-bottom: 18px;
+        }
+        .values-section {
+            padding: 80px;
+            background: var(--secondary);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .values-inner { max-width: 1400px; margin: 0 auto; }
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 20px;
+        }
+        .value-card {
+            background: rgba(8,47,54,0.5);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 40px 32px;
+            transition: all 0.3s ease;
+        }
+        .value-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+        }
+        .value-icon {
+            width: 52px; height: 52px;
+            border-radius: 14px;
+            background: rgba(27,197,189,0.15);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        .value-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.3px; }
+        .value-card p { font-size: 15px; color: var(--text-secondary); line-height: 1.7; }
+
+        @media (max-width: 1024px) {
+            .story-section { padding: 80px 50px; }
+            .story-grid { grid-template-columns: 1fr; gap: 50px; }
+            .story-grid.reverse { direction: ltr; }
+            .values-section { padding: 60px 50px; }
+            .values-grid { grid-template-columns: repeat(2,1fr); }
+        }
+        @media (max-width: 768px) {
+            .story-section { padding: 60px 24px; }
+            .values-section { padding: 60px 24px; }
+            .values-grid { grid-template-columns: 1fr; }
+            .story-content h2 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <section class="hero-with-bg" style="background-image: url('https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); min-height: 65vh;">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">Quiénes somos</div>
+            <h1>Tecnología que <span>humaniza</span></h1>
+            <p>Somos Minthy S.A.S., una empresa ecuatoriana nacida para hacer que la tecnología sea accesible, útil y humana en los sectores que más importan.</p>
+        </div>
+    </section>
+
+    <!-- HISTORIA -->
+    <section class="story-section">
+
+        <div class="story-grid">
+            <div class="story-img">
+                <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Historia Minthy">
+            </div>
+            <div class="story-content">
+                <span class="section-label">Nuestros Inicios</span>
+                <h2>Nació una pregunta, <span>nació Minthy</span></h2>
+                <p>Nuestro camino en el mundo del desarrollo de soluciones tecnológicas comenzó en el área de la salud con una visión clara: hacer la atención médica más fácil, más cómoda y más humana, tanto para el paciente como para el profesional de salud.</p>
+                <p>Desarrollamos una plataforma de telemedicina que cubre un ciclo completo de atención médica remota: consultas médicas vía telemática, adquisición de signos vitales a través del Internet of Medical Things para el triaje previo a la consulta, generación de recetas médicas, envío de medicamentos a domicilio con farmacias aliadas, y toma de muestras para laboratorio en casa.</p>
+                <p>Ese primer proyecto nos enseñó que la tecnología bien aplicada puede transformar vidas. Y ese aprendizaje se convirtió en el ADN de Minthy.</p>
+            </div>
+        </div>
+
+        <div class="story-grid reverse">
+            <div class="story-img">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Misión Minthy">
+            </div>
+            <div class="story-content">
+                <span class="section-label">Nuestra Misión</span>
+                <h2>Optimizar procesos, <span>mejorar vidas</span></h2>
+                <p>Minthy S.A.S. es una compañía especializada en el desarrollo e implementación de soluciones tecnológicas para los sectores de salud, bienestar e innovación.</p>
+                <p>Diseñamos y ejecutamos proyectos integrales que combinan desarrollo e integración de software y hardware de vanguardia, con el objetivo de optimizar procesos, mejorar la experiencia de los usuarios y generar eficiencia operativa en las organizaciones.</p>
+                <p>Cada solución que construimos tiene un propósito: conectar a las personas con la tecnología de forma sencilla, efectiva y con impacto real.</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- VALORES -->
+    <section class="values-section">
+        <div class="values-inner">
+            <span class="section-label">Lo que nos define</span>
+            <h2 class="section-title">Nuestros <span>Valores</span></h2>
+            <p class="section-desc">Los principios que guían cada línea de código y cada decisión de diseño.</p>
+
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>Integridad Tecnológica</h3>
+                    <p>Desarrollamos soluciones con los más altos estándares de calidad, seguridad y privacidad, especialmente en el manejo de datos médicos sensibles.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                    </div>
+                    <h3>Diseño Centrado en Personas</h3>
+                    <p>Antes de escribir una línea de código, entendemos a las personas que usarán nuestras soluciones. Su experiencia es el centro de todo lo que hacemos.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    </div>
+                    <h3>Innovación Continua</h3>
+                    <p>Vivimos en constante aprendizaje y evolución. Adoptamos nuevas tecnologías y metodologías para ofrecer siempre la solución más avanzada y efectiva.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                    </div>
+                    <h3>Impacto Medible</h3>
+                    <p>No nos conformamos con buenas intenciones. Medimos el impacto real de cada solución y trabajamos para que los números demuestren el valor que creamos.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+                    </div>
+                    <h3>Colaboración Estratégica</h3>
+                    <p>Construimos alianzas sólidas con organizaciones, instituciones y profesionales que comparten nuestra visión de un mundo más saludable y tecnológico.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                    </div>
+                    <h3>Responsabilidad en Salud</h3>
+                    <p>Somos conscientes de la responsabilidad que implica desarrollar tecnología para el sector salud. Cada función es pensada, probada y validada con rigor.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EQUIPO -->
+    <section class="team-section">
+        <span class="section-label">Las personas detrás de Minthy</span>
+        <h2 class="section-title">Nuestro <span>Equipo</span></h2>
+        <p class="section-desc">Un equipo multidisciplinario apasionado por la tecnología y el impacto humano.</p>
+
+        <div class="team-grid">
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Fundador" class="team-card-img">
+                <div class="team-card-body">
+                    <h3>Equipo Fundador</h3>
+                    <span class="team-role">CEO & Co-Fundador</span>
+                    <p>Próximamente encontrarás más información sobre los miembros de nuestro equipo.</p>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="CTO" class="team-card-img">
+                <div class="team-card-body">
+                    <h3>Equipo Tech</h3>
+                    <span class="team-role">CTO & Arquitectura de Software</span>
+                    <p>Líderes en el diseño de soluciones tecnológicas escalables y de alto impacto.</p>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Salud" class="team-card-img">
+                <div class="team-card-body">
+                    <h3>Área Médica</h3>
+                    <span class="team-role">Dirección Médica & Salud Digital</span>
+                    <p>Profesionales de la salud que garantizan que nuestras soluciones tengan rigor clínico.</p>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Diseño" class="team-card-img">
+                <div class="team-card-body">
+                    <h3>Diseño & UX</h3>
+                    <span class="team-role">UX/UI & Product Design</span>
+                    <p>Creadores de experiencias digitales memorables, intuitivas y centradas en el usuario.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section-contactanos">
+        <h2>¿Quieres ser parte de Minthy?</h2>
+        <p>Buscamos talento apasionado por la tecnología y el impacto en salud. Cuéntanos sobre ti.</p>
+        <a href="contacto.html" class="cta-btn">Contáctanos</a>
+    </section>
+
+    <script src="script.js"></script>
+    <script src="menu.js"></script>
+    <script src="footer.js"></script>
+    <script src="whatsapp.js"></script>
+</body>
+</html>

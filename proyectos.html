@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyectos — Minthy S.A.S</title>
+    <meta name="description" content="Proyectos de innovación tecnológica de Minthy S.A.S en salud, fitness y automatización.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Filtros */
+        .filtros-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 0 80px 60px;
+        }
+
+        .filtro-btn {
+            padding: 9px 22px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            letter-spacing: 0.3px;
+        }
+
+        .filtro-btn.active,
+        .filtro-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--primary);
+        }
+
+        /* Grid de proyectos — layout asimétrico */
+        .proyectos-body {
+            padding: 0 80px 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .proyectos-masonry {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        /* Proyecto card avanzado */
+        .proy-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .proy-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+        }
+
+        .proy-card.featured {
+            grid-column: span 2;
+        }
+
+        .proy-img-wrap {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .proy-card .proy-img-wrap img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .proy-card.featured .proy-img-wrap img {
+            height: 360px;
+        }
+
+        .proy-card:hover .proy-img-wrap img { transform: scale(1.06); }
+
+        .proy-img-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(8,47,54,0.75) 0%,
+                transparent 55%
+            );
+        }
+
+        .proy-sector {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(8,47,54,0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-color);
+            color: var(--accent);
+            padding: 5px 13px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .proy-status-badge {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .proy-status-badge.live {
+            background: rgba(27,197,189,0.2);
+            color: var(--accent);
+            border: 1px solid rgba(27,197,189,0.35);
+        }
+
+        .proy-status-badge.dev {
+            background: rgba(247,183,49,0.2);
+            color: var(--gold);
+            border: 1px solid rgba(247,183,49,0.35);
+        }
+
+        .proy-status-badge.soon {
+            background: rgba(125,191,196,0.15);
+            color: var(--text-muted);
+            border: 1px solid rgba(125,191,196,0.25);
+        }
+
+        .proy-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+            flex-shrink: 0;
+        }
+
+        .proy-body { padding: 28px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+
+        .proy-body h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-color);
+            letter-spacing: -0.3px;
+            line-height: 1.3;
+        }
+
+        .proy-card.featured .proy-body h3 { font-size: 24px; }
+
+        .proy-body p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.75;
+            flex: 1;
+        }
+
+        .proy-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-color);
+            margin-top: auto;
+        }
+
+        .proy-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .proy-meta-item svg { color: var(--accent); }
+
+        .proy-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+            text-decoration: none;
+            margin-left: auto;
+            transition: gap 0.2s;
+        }
+
+        .proy-link:hover { gap: 10px; }
+
+        /* Stats row */
+        .proyectos-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            padding: 60px 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .proy-stat {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 32px 28px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .proy-stat:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-3px);
+        }
+
+        .proy-stat .stat-number { font-size: 42px; }
+        .proy-stat .stat-label { font-size: 13px; margin-top: 6px; }
+
+        @media (max-width: 1024px) {
+            .filtros-bar { padding: 0 50px 50px; }
+            .proyectos-body { padding: 0 50px 80px; }
+            .proyectos-masonry { grid-template-columns: repeat(2, 1fr); }
+            .proy-card.featured { grid-column: span 2; }
+            .proyectos-stats { padding: 50px 50px; grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .filtros-bar { padding: 0 24px 40px; }
+            .proyectos-body { padding: 0 24px 60px; }
+            .proyectos-masonry { grid-template-columns: 1fr; }
+            .proy-card.featured { grid-column: span 1; }
+            .proyectos-stats { padding: 40px 24px; grid-template-columns: repeat(2, 1fr); }
+            .proy-stat .stat-number { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <section class="hero-with-bg" style="background-image: url('https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); min-height: 60vh;">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">Portafolio</div>
+            <h1>Proyectos que <span>transforman</span></h1>
+            <p>Cada proyecto es la historia de un problema resuelto con tecnología, creatividad y un equipo comprometido con el impacto real.</p>
+        </div>
+    </section>
+
+    <!-- STATS RÁPIDAS -->
+    <div class="proyectos-stats">
+        <div class="proy-stat">
+            <span class="stat-number" style="color:var(--accent); font-family:'Outfit',sans-serif; font-weight:800; font-size:42px; line-height:1; display:block; margin-bottom:8px;">4+</span>
+            <span class="stat-label" style="font-size:13px; color:var(--text-secondary); text-transform:uppercase; letter-spacing:1px;">Productos Activos</span>
+        </div>
+        <div class="proy-stat">
+            <span class="stat-number" style="color:var(--gold); font-family:'Outfit',sans-serif; font-weight:800; font-size:42px; line-height:1; display:block; margin-bottom:8px;">3</span>
+            <span class="stat-label" style="font-size:13px; color:var(--text-secondary); text-transform:uppercase; letter-spacing:1px;">Sectores de Impacto</span>
+        </div>
+        <div class="proy-stat">
+            <span class="stat-number" style="color:var(--accent); font-family:'Outfit',sans-serif; font-weight:800; font-size:42px; line-height:1; display:block; margin-bottom:8px;">2</span>
+            <span class="stat-label" style="font-size:13px; color:var(--text-secondary); text-transform:uppercase; letter-spacing:1px;">En Desarrollo</span>
+        </div>
+        <div class="proy-stat">
+            <span class="stat-number" style="color:var(--gold); font-family:'Outfit',sans-serif; font-weight:800; font-size:42px; line-height:1; display:block; margin-bottom:8px;">∞</span>
+            <span class="stat-label" style="font-size:13px; color:var(--text-secondary); text-transform:uppercase; letter-spacing:1px;">Posibilidades</span>
+        </div>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filtros-bar">
+        <button class="filtro-btn active">Todos</button>
+        <button class="filtro-btn">Salud Digital</button>
+        <button class="filtro-btn">Fitness & Bienestar</button>
+        <button class="filtro-btn">Entretenimiento</button>
+        <button class="filtro-btn">Gestión</button>
+    </div>
+
+    <!-- PROYECTOS GRID -->
+    <div class="proyectos-body">
+        <div class="proyectos-masonry">
+
+            <!-- MINTHY MED — Featured -->
+            <div class="proy-card featured">
+                <div class="proy-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Minthy Med">
+                    <div class="proy-img-overlay"></div>
+                    <span class="proy-sector">Salud Digital</span>
+                    <span class="proy-status-badge live"><span class="proy-dot"></span>En Vivo</span>
+                </div>
+                <div class="proy-body">
+                    <h3>Minthy Med — Plataforma de Telemedicina</h3>
+                    <p>Ciclo completo de atención médica remota: consultas virtuales, adquisición de signos vitales por IoMT para triaje previo, recetas digitales, farmacia aliada con entrega a domicilio y laboratorio en casa. Un ecosistema pensado para hacer la medicina más accesible y humana.</p>
+                    <div class="proy-meta">
+                        <span class="proy-meta-item">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            2023 — Presente
+                        </span>
+                        <span class="proy-meta-item">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                            iOS · Android · Web
+                        </span>
+                        <a href="productos.html#minthy-med" class="proy-link">Ver producto →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MINTHY GYM -->
+            <div class="proy-card">
+                <div class="proy-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="Minthy Gym">
+                    <div class="proy-img-overlay"></div>
+                    <span class="proy-sector">Fitness & Bienestar</span>
+                    <span class="proy-status-badge dev"><span class="proy-dot"></span>En Desarrollo</span>
+                </div>
+                <div class="proy-body">
+                    <h3>Minthy Gym — Bienestar Universitario</h3>
+                    <p>Plataforma digital de bienestar diseñada para estudiantes universitarios. Combina entrenamiento guiado, gamificación y IA adaptativa para construir hábitos de salud sostenibles.</p>
+                    <div class="proy-meta">
+                        <span class="proy-meta-item">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                            UTPL
+                        </span>
+                        <a href="productos.html#minthy-gym" class="proy-link">Ver producto →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MINTHY DISCOTECAS -->
+            <div class="proy-card">
+                <div class="proy-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="Minthy Discotecas">
+                    <div class="proy-img-overlay"></div>
+                    <span class="proy-sector">Entretenimiento</span>
+                    <span class="proy-status-badge dev"><span class="proy-dot"></span>En Desarrollo</span>
+                </div>
+                <div class="proy-body">
+                    <h3>Minthy Discotecas — Gestión de Consumo</h3>
+                    <p>App móvil con QR grupal para gestión digital de consumo en discotecas: pedidos desde la mesa, división automática de cuenta y pago ágil. Experiencia sin fricciones para el cliente.</p>
+                    <div class="proy-meta">
+                        <span class="proy-meta-item">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>
+                            iOS · Android
+                        </span>
+                        <a href="productos.html#minthy-discotecas" class="proy-link">Ver producto →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MINTHY RESTAURANTES -->
+            <div class="proy-card">
+                <div class="proy-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="Minthy Restaurantes">
+                    <div class="proy-img-overlay"></div>
+                    <span class="proy-sector">Gestión</span>
+                    <span class="proy-status-badge soon"><span class="proy-dot"></span>Próximamente</span>
+                </div>
+                <div class="proy-body">
+                    <h3>Minthy Restaurantes — Gestión Integral</h3>
+                    <p>Solución completa para la administración de restaurantes: pedidos, inventario, facturación, análisis de ventas y experiencia del cliente. Todo en una sola plataforma intuitiva.</p>
+                    <div class="proy-meta">
+                        <span class="proy-meta-item">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            Coming Soon
+                        </span>
+                        <a href="productos.html#minthy-restaurantes" class="proy-link">Ver producto →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRÓXIMO PROYECTO PLACEHOLDER -->
+            <div class="proy-card" style="border-style: dashed; justify-content: center; align-items: center; min-height: 300px; text-align: center; cursor: default;">
+                <div style="padding: 40px 30px; display:flex; flex-direction:column; align-items:center; gap:16px;">
+                    <div style="width:60px; height:60px; border-radius:50%; border: 2px dashed var(--border-hover); display:flex; align-items:center; justify-content:center; color:var(--text-secondary);">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    </div>
+                    <h3 style="font-size:18px; font-weight:600; color:var(--text-secondary);">Tu próximo proyecto</h3>
+                    <p style="font-size:14px; color:var(--text-secondary); line-height:1.6; margin:0;">¿Tienes una idea? Trabajemos juntos para convertirla en realidad.</p>
+                    <a href="contacto.html" class="btn-secondary" style="font-size:13px; padding:10px 22px; margin-top:4px;">Conversemos →</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <section class="cta-section-contactanos">
+        <h2>¿Tu organización necesita <span style="color:var(--accent);">transformación digital?</span></h2>
+        <p>Trabajamos con empresas, hospitales, universidades y emprendimientos del sector salud y bienestar.</p>
+        <a href="contacto.html" class="cta-btn">Empezar un proyecto</a>
+    </section>
+
+    <script src="script.js"></script>
+    <script src="menu.js"></script>
+    <script src="footer.js"></script>
+    <script src="whatsapp.js"></script>
+
+    <script>
+        // Filtros básicos
+        document.querySelectorAll('.filtro-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                // Aquí se puede agregar la lógica de filtrado
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog — Minthy S.A.S</title>
+    <meta name="description" content="Artículos, tendencias y reflexiones sobre tecnología en salud, fitness e inteligencia artificial por el equipo Minthy.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .blog-page { padding: 140px 80px 100px; max-width: 1400px; margin: 0 auto; }
+
+        /* Post destacado */
+        .blog-featured {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 80px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            overflow: hidden;
+        }
+
+        .blog-featured:hover { border-color: var(--border-hover); }
+
+        .blog-featured-img {
+            height: 420px;
+            overflow: hidden;
+        }
+
+        .blog-featured-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .blog-featured:hover .blog-featured-img img { transform: scale(1.04); }
+
+        .blog-featured-content {
+            padding: 50px 50px 50px 0;
+        }
+
+        .blog-featured-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(247,183,49,0.15);
+            border: 1px solid rgba(247,183,49,0.3);
+            color: var(--gold);
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .blog-featured-content h2 {
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: -0.8px;
+            line-height: 1.25;
+            margin-bottom: 16px;
+        }
+
+        .blog-featured-content h2 a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .blog-featured-content h2 a:hover { color: var(--accent); }
+
+        .blog-featured-content p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .blog-author-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .blog-author-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(27,197,189,0.2);
+            border: 2px solid var(--accent);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .blog-author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .blog-author-info { display: flex; flex-direction: column; gap: 1px; }
+
+        .blog-author-name { font-size: 13px; font-weight: 600; color: var(--text-color); }
+
+        .blog-author-date { font-size: 12px; color: var(--text-secondary); }
+
+        /* Separador categorías */
+        .blog-categories {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .blog-categories span {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-right: 4px;
+        }
+
+        .cat-btn {
+            padding: 7px 18px;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .cat-btn.active, .cat-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Grid artículos */
+        .blog-grid-main {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .blog-article {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-article:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .blog-article-img {
+            overflow: hidden;
+            height: 210px;
+            position: relative;
+        }
+
+        .blog-article-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .blog-article:hover .blog-article-img img { transform: scale(1.06); }
+
+        .blog-article-body {
+            padding: 28px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .article-tag {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(27,197,189,0.12);
+            color: var(--accent);
+            padding: 3px 12px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            width: fit-content;
+        }
+
+        .blog-article-body h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-color);
+            letter-spacing: -0.3px;
+            line-height: 1.4;
+        }
+
+        .blog-article-body h3 a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .blog-article-body h3 a:hover { color: var(--accent); }
+
+        .blog-article-body p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            flex: 1;
+        }
+
+        .article-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .article-date {
+            font-size: 12px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .article-date svg { color: var(--accent); }
+
+        .article-read-link {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: gap 0.2s;
+        }
+
+        .article-read-link:hover { gap: 9px; }
+
+        /* Newsletter */
+        .newsletter-section {
+            margin-top: 80px;
+            background: var(--secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter-section::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(27,197,189,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .newsletter-section h2 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.8px;
+            margin-bottom: 14px;
+        }
+
+        .newsletter-section h2 span { color: var(--accent); }
+
+        .newsletter-section p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 36px;
+            max-width: 460px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            min-width: 240px;
+            padding: 14px 20px;
+            background: rgba(8,47,54,0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            color: var(--text-color);
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .newsletter-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(27,197,189,0.12);
+        }
+
+        .newsletter-input::placeholder { color: rgba(125,191,196,0.45); }
+
+        .newsletter-btn {
+            padding: 14px 30px;
+            background: var(--accent);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 15px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .newsletter-btn:hover {
+            background: #14b0a8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 18px rgba(27,197,189,0.35);
+        }
+
+        @media (max-width: 1024px) {
+            .blog-page { padding: 100px 50px 80px; }
+            .blog-featured { grid-template-columns: 1fr; }
+            .blog-featured-img { height: 300px; }
+            .blog-featured-content { padding: 36px; }
+            .blog-grid-main { grid-template-columns: repeat(2, 1fr); }
+            .newsletter-section { padding: 50px 40px; }
+        }
+
+        @media (max-width: 768px) {
+            .blog-page { padding: 100px 24px 60px; }
+            .blog-grid-main { grid-template-columns: 1fr; }
+            .newsletter-section { padding: 40px 24px; }
+            .newsletter-section h2 { font-size: 24px; }
+            .blog-featured-content { padding: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <section class="hero-with-bg" style="background-image: url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); min-height: 55vh;">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">Ideas & Conocimiento</div>
+            <h1>Blog <span>Minthy</span></h1>
+            <p>Reflexiones, tendencias y aprendizajes sobre tecnología en salud, fitness e inteligencia artificial desde el corazón del equipo.</p>
+        </div>
+    </section>
+
+    <div class="blog-page">
+
+        <!-- ARTÍCULO DESTACADO -->
+        <div class="blog-featured">
+            <div class="blog-featured-img">
+                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Telemedicina en Latinoamérica">
+            </div>
+            <div class="blog-featured-content">
+                <span class="blog-featured-label">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    Artículo Destacado
+                </span>
+                <h2><a href="#">El futuro de la telemedicina en Latinoamérica: ¿estamos listos?</a></h2>
+                <p>La pandemia aceleró la adopción de la salud digital en la región, pero ¿qué infraestructura necesitamos para que la telemedicina sea una realidad equitativa y sostenible para todos?</p>
+                <div class="blog-author-row">
+                    <div class="blog-author-avatar">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Autor">
+                    </div>
+                    <div class="blog-author-info">
+                        <span class="blog-author-name">Equipo Minthy</span>
+                        <span class="blog-author-date">15 Marzo, 2025 · 8 min de lectura</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FILTROS CATEGORÍA -->
+        <div class="blog-categories">
+            <span>Filtrar:</span>
+            <button class="cat-btn active">Todos</button>
+            <button class="cat-btn">Salud Digital</button>
+            <button class="cat-btn">Fitness & IA</button>
+            <button class="cat-btn">IoT Médico</button>
+            <button class="cat-btn">Innovación</button>
+            <button class="cat-btn">Minthy News</button>
+        </div>
+
+        <!-- GRID DE ARTÍCULOS -->
+        <div class="blog-grid-main">
+
+            <div class="blog-article">
+                <div class="blog-article-img">
+                    <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="IoMT">
+                </div>
+                <div class="blog-article-body">
+                    <span class="article-tag">IoT Médico</span>
+                    <h3><a href="#">Cómo el IoMT está transformando el triaje médico remoto</a></h3>
+                    <p>Los dispositivos conectados para medir signos vitales en casa están redefiniendo el modelo de atención previa a la consulta médica.</p>
+                    <div class="article-footer">
+                        <span class="article-date">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            10 Feb, 2025
+                        </span>
+                        <a href="#" class="article-read-link">Leer →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="blog-article">
+                <div class="blog-article-img">
+                    <img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="IA en Salud">
+                </div>
+                <div class="blog-article-body">
+                    <span class="article-tag">Salud Digital</span>
+                    <h3><a href="#">IA generativa en la clínica: oportunidades y riesgos reales</a></h3>
+                    <p>Los modelos de lenguaje están entrando a los consultorios. ¿Cómo garantizar que apoyen y no reemplacen al criterio clínico del médico?</p>
+                    <div class="article-footer">
+                        <span class="article-date">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            28 Ene, 2025
+                        </span>
+                        <a href="#" class="article-read-link">Leer →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="blog-article">
+                <div class="blog-article-img">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Bienestar Universitario">
+                </div>
+                <div class="blog-article-body">
+                    <span class="article-tag">Fitness & IA</span>
+                    <h3><a href="#">Por qué los estudiantes abandonan sus rutinas de ejercicio (y cómo la tecnología puede ayudar)</a></h3>
+                    <p>El 70% de los universitarios abandona su rutina de actividad física en el primer mes. Analizamos los patrones y cómo Minthy Gym aborda este problema.</p>
+                    <div class="article-footer">
+                        <span class="article-date">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            15 Ene, 2025
+                        </span>
+                        <a href="#" class="article-read-link">Leer →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="blog-article">
+                <div class="blog-article-img">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Restaurantes Tech">
+                </div>
+                <div class="blog-article-body">
+                    <span class="article-tag">Innovación</span>
+                    <h3><a href="#">La digitalización de la experiencia gastronómica: más allá del menú en QR</a></h3>
+                    <p>Los restaurantes que están apostando por soluciones digitales integrales están viendo resultados medibles en experiencia y eficiencia operativa.</p>
+                    <div class="article-footer">
+                        <span class="article-date">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            8 Ene, 2025
+                        </span>
+                        <a href="#" class="article-read-link">Leer →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="blog-article">
+                <div class="blog-article-img">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Datos en Salud">
+                </div>
+                <div class="blog-article-body">
+                    <span class="article-tag">Salud Digital</span>
+                    <h3><a href="#">Privacidad de datos en salud digital: lo que toda startup healthtech debe saber</a></h3>
+                    <p>Construir sobre datos sensibles de pacientes requiere más que buenas intenciones. Una guía práctica sobre marcos normativos y mejores prácticas.</p>
+                    <div class="article-footer">
+                        <span class="article-date">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            20 Dic, 2024
+                        </span>
+                        <a href="#" class="article-read-link">Leer →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="blog-article">
+                <div class="blog-article-img">
+                    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Entretenimiento Digital">
+                </div>
+                <div class="blog-article-body">
+                    <span class="article-tag">Minthy News</span>
+                    <h3><a href="#">Cómo diseñamos Minthy Discotecas: del problema al prototipo</a></h3>
+                    <p>Un vistazo al proceso de diseño y desarrollo de nuestra app de gestión de consumo para centros de entretenimiento. El reto de pensar en grupos.</p>
+                    <div class="article-footer">
+                        <span class="article-date">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            5 Dic, 2024
+                        </span>
+                        <a href="#" class="article-read-link">Leer →</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- NEWSLETTER -->
+        <div class="newsletter-section">
+            <span class="section-label">Newsletter</span>
+            <h2>Mantente al día con <span>Minthy</span></h2>
+            <p>Recibe artículos, tendencias y novedades sobre tecnología en salud e innovación directamente en tu bandeja de entrada.</p>
+            <div class="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="tu@email.com">
+                <button class="newsletter-btn">Suscribirme</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script src="menu.js"></script>
+    <script src="footer.js"></script>
+    <script src="whatsapp.js"></script>
+
+    <script>
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

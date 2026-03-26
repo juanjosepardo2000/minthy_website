@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minthy S.A.S — Soluciones Tecnológicas en Salud, Fitness & IA</title>
+    <meta name="description" content="Minthy S.A.S diseña y ejecuta soluciones tecnológicas integrales para los sectores de salud, bienestar e innovación con inteligencia artificial.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Noise texture SVG filter (grain overlay premium) -->
+    <svg style="position:absolute;width:0;height:0;" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <filter id="noise">
+                <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
+                <feColorMatrix type="saturate" values="0"/>
+                <feBlend in="SourceGraphic" mode="overlay"/>
+            </filter>
+        </defs>
+    </svg>
+</head>
+<body>
+
+<!-- =========================================================
+     HERO — Aurora UI + Glassmorphism + Dimensional Layering
+========================================================= -->
+<section class="hero-aurora" id="hero">
+    <!-- Animated aurora orbs -->
+    <div class="aurora-orb aurora-orb-1"></div>
+    <div class="aurora-orb aurora-orb-2"></div>
+    <div class="aurora-orb aurora-orb-3"></div>
+
+    <!-- Photo layer -->
+    <div class="hero-photo-layer">
+        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Minthy — Health Tech" class="hero-photo-img">
+    </div>
+
+    <!-- Noise grain overlay -->
+    <div class="hero-grain"></div>
+
+    <!-- Content -->
+    <div class="hero-inner">
+        <!-- Glass badge -->
+        <div class="aurora-badge" data-reveal>
+            <span class="badge-dot"></span>
+            Salud · Fitness · IA
+        </div>
+
+        <h1 class="aurora-h1" data-reveal>
+            Tecnología que<br><span class="text-gradient">transforma vidas</span>
+        </h1>
+
+        <p class="aurora-p" data-reveal>
+            Diseñamos soluciones integrales que combinan software, hardware e inteligencia artificial para mejorar la salud y el bienestar de las personas.
+        </p>
+
+        <div class="aurora-btns" data-reveal>
+            <a href="productos.html" class="btn-fill">
+                Ver productos
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+            <a href="contacto.html" class="btn-ghost">Hablar con el equipo</a>
+        </div>
+    </div>
+
+    <!-- Floating glass stat cards (Glassmorphism + Dimensional Layering) -->
+    <div class="hero-float-stats">
+        <div class="float-stat glass-card" data-reveal-up>
+            <span class="float-num" data-target="4" data-suffix="+">4+</span>
+            <span class="float-label">Productos</span>
+        </div>
+        <div class="float-stat glass-card" data-reveal-up style="animation-delay:.1s">
+            <span class="float-num" data-target="3" data-suffix="">3</span>
+            <span class="float-label">Sectores</span>
+        </div>
+        <div class="float-stat glass-card" data-reveal-up style="animation-delay:.2s">
+            <span class="float-num" data-target="100" data-suffix="%">100%</span>
+            <span class="float-label">Propio</span>
+        </div>
+        <div class="float-stat glass-card" data-reveal-up style="animation-delay:.3s">
+            <span class="float-num">∞</span>
+            <span class="float-label">Posibilidades</span>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================
+     MARQUEE — Scrolling tech ticker
+========================================================= -->
+<div class="marquee-wrap">
+    <div class="marquee-track">
+        <span>React Native</span><span class="sep">·</span>
+        <span>Node.js</span><span class="sep">·</span>
+        <span>Python</span><span class="sep">·</span>
+        <span>IoT Médico</span><span class="sep">·</span>
+        <span>Machine Learning</span><span class="sep">·</span>
+        <span>AWS</span><span class="sep">·</span>
+        <span>PostgreSQL</span><span class="sep">·</span>
+        <span>TensorFlow</span><span class="sep">·</span>
+        <span>Docker</span><span class="sep">·</span>
+        <span>GraphQL</span><span class="sep">·</span>
+        <span>HL7 FHIR</span><span class="sep">·</span>
+        <span>OpenAI API</span><span class="sep">·</span>
+        <!-- duplicate for infinite scroll -->
+        <span>React Native</span><span class="sep">·</span>
+        <span>Node.js</span><span class="sep">·</span>
+        <span>Python</span><span class="sep">·</span>
+        <span>IoT Médico</span><span class="sep">·</span>
+        <span>Machine Learning</span><span class="sep">·</span>
+        <span>AWS</span><span class="sep">·</span>
+        <span>PostgreSQL</span><span class="sep">·</span>
+        <span>TensorFlow</span><span class="sep">·</span>
+        <span>Docker</span><span class="sep">·</span>
+        <span>GraphQL</span><span class="sep">·</span>
+        <span>HL7 FHIR</span><span class="sep">·</span>
+        <span>OpenAI API</span><span class="sep">·</span>
+    </div>
+</div>
+
+<!-- =========================================================
+     SOBRE NOSOTROS — Dimensional Layering
+========================================================= -->
+<section class="about-section">
+    <div class="about-container">
+        <!-- Image with layered depth -->
+        <div class="about-image-wrap" data-reveal>
+            <div class="about-img-frame">
+                <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Minthy equipo">
+            </div>
+            <!-- Floating overlay card -->
+            <div class="about-float-card glass-card-light">
+                <div class="afc-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </div>
+                <div>
+                    <div class="afc-title">Telemedicina</div>
+                    <div class="afc-sub">Primer producto lanzado</div>
+                </div>
+            </div>
+            <!-- Decorative accent -->
+            <div class="about-accent-ring"></div>
+        </div>
+
+        <div class="about-content" data-reveal>
+            <span class="section-label">Quiénes somos</span>
+            <h2>Una empresa nacida para <span class="text-gradient">humanizar la tecnología</span></h2>
+            <p>Nuestro camino comenzó con una plataforma de telemedicina que cubre el ciclo completo de atención médica remota: consultas vía telemática, adquisición de signos vitales por IoT médico, recetas digitales, envío de medicamentos y toma de muestras en casa.</p>
+            <p>Hoy, Minthy S.A.S es una compañía especializada en desarrollo e implementación de soluciones tecnológicas para los sectores de salud, bienestar e innovación.</p>
+            <a href="nosotros.html" class="about-btn">
+                Conoce nuestra historia
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================
+     PRODUCTOS — Carousel
+========================================================= -->
+<section class="section-wrap" id="productos">
+    <div class="section-head" data-reveal>
+        <span class="section-label">Nuestros Productos</span>
+        <h2 class="section-title">Soluciones que <span class="text-gradient">cambian vidas</span></h2>
+        <p class="section-desc">Cada producto Minthy nace de una necesidad real y se construye con tecnología de vanguardia.</p>
+    </div>
+
+    <div class="carousel-container">
+        <div class="carousel-wrapper">
+            <div class="carousel-track">
+
+                <div class="carousel-slide">
+                    <div class="slide-image">
+                        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Minthy Med">
+                        <div class="slide-image-overlay"></div>
+                    </div>
+                    <div class="slide-content">
+                        <span class="slide-number">01 / 04</span>
+                        <span class="slide-tag"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Salud Digital</span>
+                        <h3>Minthy Med</h3>
+                        <p>Plataforma integral de telemedicina: consultas virtuales, signos vitales por IoT médico, recetas digitales, farmacia aliada y laboratorio en casa.</p>
+                        <a href="productos.html#minthy-med" class="slide-link">Explorar plataforma <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+                    </div>
+                </div>
+
+                <div class="carousel-slide">
+                    <div class="slide-image">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Minthy Gym">
+                        <div class="slide-image-overlay"></div>
+                    </div>
+                    <div class="slide-content">
+                        <span class="slide-number">02 / 04</span>
+                        <span class="slide-tag"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Fitness & Bienestar</span>
+                        <h3>Minthy Gym</h3>
+                        <p>Compañero de entrenamiento inteligente para estudiantes universitarios. Guía, reconoce el esfuerzo y celebra cada avance con tecnología adaptativa.</p>
+                        <a href="productos.html#minthy-gym" class="slide-link">Ver aplicación <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+                    </div>
+                </div>
+
+                <div class="carousel-slide">
+                    <div class="slide-image">
+                        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Minthy Discotecas">
+                        <div class="slide-image-overlay"></div>
+                    </div>
+                    <div class="slide-content">
+                        <span class="slide-number">03 / 04</span>
+                        <span class="slide-tag"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Entretenimiento</span>
+                        <h3>Minthy Discotecas</h3>
+                        <p>App móvil con QR grupal para gestión de consumo digital: pedidos desde la mesa, división de cuenta y pago ágil sin fricciones.</p>
+                        <a href="productos.html#minthy-discotecas" class="slide-link">Descubrir más <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+                    </div>
+                </div>
+
+                <div class="carousel-slide">
+                    <div class="slide-image">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Minthy Restaurantes">
+                        <div class="slide-image-overlay"></div>
+                    </div>
+                    <div class="slide-content">
+                        <span class="slide-number">04 / 04</span>
+                        <span class="slide-tag"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>Gestión</span>
+                        <h3>Minthy Restaurantes</h3>
+                        <p>Gestión integral de restaurantes: pedidos, inventario, facturación y analítica en tiempo real para optimizar operaciones y mejorar la experiencia.</p>
+                        <a href="productos.html#minthy-restaurantes" class="slide-link">Ver solución <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <button class="carousel-btn carousel-btn-prev" aria-label="Anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="carousel-btn carousel-btn-next" aria-label="Siguiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+        <div class="carousel-dots">
+            <button class="carousel-dot active"></button>
+            <button class="carousel-dot"></button>
+            <button class="carousel-dot"></button>
+            <button class="carousel-dot"></button>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================
+     SERVICIOS — Editorial Grid (ui-ux-pro-max: Feature-Rich Showcase)
+========================================================= -->
+<section class="services-section" id="servicios">
+    <div class="section-head" data-reveal>
+        <span class="section-label">Lo que hacemos</span>
+        <h2 class="section-title">Nuestros <span class="text-gradient">Servicios</span></h2>
+        <p class="section-desc">Capacidades tecnológicas al servicio de la innovación en salud y bienestar.</p>
+    </div>
+
+    <div class="services-grid">
+        <div class="service-card" data-reveal>
+            <div class="sc-img-wrap"><img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Software"></div>
+            <div class="service-card-content">
+                <div class="sc-tag">Desarrollo</div>
+                <h3>Desarrollo de Software</h3>
+                <p>Aplicaciones móviles y web con arquitecturas escalables, interfaces centradas en el usuario y código de calidad profesional.</p>
+                <a href="servicios.html#desarrollo-software" class="sc-link">Ver más <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a>
+            </div>
+        </div>
+
+        <div class="service-card" data-reveal>
+            <div class="sc-img-wrap"><img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="IoT"></div>
+            <div class="service-card-content">
+                <div class="sc-tag">Hardware</div>
+                <h3>Hardware & IoMT</h3>
+                <p>Integración de dispositivos médicos y sensores para adquisición remota de signos vitales mediante el Internet of Medical Things.</p>
+                <a href="servicios.html#hardware-iot" class="sc-link">Ver más <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a>
+            </div>
+        </div>
+
+        <div class="service-card" data-reveal>
+            <div class="sc-img-wrap"><img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="IA"></div>
+            <div class="service-card-content">
+                <div class="sc-tag">IA</div>
+                <h3>IA & Automatización</h3>
+                <p>Modelos de inteligencia artificial para automatizar procesos, generar insights clínicos y personalizar la experiencia del usuario.</p>
+                <a href="servicios.html#ia-automatizacion" class="sc-link">Ver más <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a>
+            </div>
+        </div>
+
+        <div class="service-card" data-reveal>
+            <div class="sc-img-wrap"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Salud Digital"></div>
+            <div class="service-card-content">
+                <div class="sc-tag">Salud</div>
+                <h3>Plataformas de Salud Digital</h3>
+                <p>Ecosistemas digitales de atención médica que conectan pacientes, médicos, farmacias y laboratorios en una sola plataforma.</p>
+                <a href="servicios.html" class="sc-link">Ver más <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a>
+            </div>
+        </div>
+
+        <div class="service-card" data-reveal>
+            <div class="sc-img-wrap"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Datos"></div>
+            <div class="service-card-content">
+                <div class="sc-tag">Analytics</div>
+                <h3>Analítica & Datos en Salud</h3>
+                <p>Visualización clínica, dashboards operativos e informes inteligentes para la toma de decisiones basada en evidencia.</p>
+                <a href="servicios.html" class="sc-link">Ver más <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a>
+            </div>
+        </div>
+
+        <div class="service-card" data-reveal>
+            <div class="sc-img-wrap"><img src="https://images.unsplash.com/photo-1553028826-f4804a6dba3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Consultoría"></div>
+            <div class="service-card-content">
+                <div class="sc-tag">Estrategia</div>
+                <h3>Consultoría Tecnológica</h3>
+                <p>Acompañamos organizaciones en su transformación digital con estrategia, arquitectura y gestión de proyectos tecnológicos.</p>
+                <a href="servicios.html#consultoria" class="sc-link">Ver más <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-cta" data-reveal>
+        <a href="servicios.html" class="btn-outline">Ver todos los servicios</a>
+    </div>
+</section>
+
+<!-- =========================================================
+     ÁREAS — 4 pilares con Glass Cards
+========================================================= -->
+<section class="areas-section">
+    <div class="areas-inner">
+        <div class="section-head" data-reveal>
+            <span class="section-label">Nuestro Foco</span>
+            <h2 class="section-title">Áreas de <span class="text-gradient">Especialización</span></h2>
+        </div>
+        <div class="areas-grid">
+            <div class="area-card" data-reveal>
+                <div class="area-num">01</div>
+                <div class="area-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+                <h3>Salud Digital & Telemedicina</h3>
+                <p>Plataformas de atención médica remota con ciclo completo: consulta, triaje IoT, receta, farmacia y laboratorio.</p>
+            </div>
+            <div class="area-card" data-reveal>
+                <div class="area-num">02</div>
+                <div class="area-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+                <h3>Fitness & Bienestar Inteligente</h3>
+                <p>Apps de bienestar que combinan IA adaptativa, gamificación y seguimiento para construir hábitos sostenibles.</p>
+            </div>
+            <div class="area-card" data-reveal>
+                <div class="area-num">03</div>
+                <div class="area-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 9h6M9 12h6M9 15h4"/></svg></div>
+                <h3>Automatización con IA</h3>
+                <p>Inteligencia artificial y RPA para optimizar operaciones en salud, servicios y entretenimiento.</p>
+            </div>
+            <div class="area-card" data-reveal>
+                <div class="area-num">04</div>
+                <div class="area-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
+                <h3>Innovación Operacional</h3>
+                <p>Herramientas digitales para gestión eficiente de restaurantes, bares y centros de entretenimiento.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================
+     TECH — Editorial Bento Grid (ui-ux-pro-max: Bento Box Grid)
+========================================================= -->
+<section class="tech-section">
+    <div class="tech-section-inner">
+        <div class="section-head" data-reveal>
+            <span class="section-label">Stack Tecnológico</span>
+            <h2 class="section-title">Tecnología de <span class="text-gradient">vanguardia</span></h2>
+            <p class="section-desc">Construimos con las mejores herramientas del mercado.</p>
+        </div>
+
+        <div class="tech-bento-grid">
+            <!-- Large — IA hero card -->
+            <div class="tech-bento-card tech-bento-large tech-card-with-image" data-reveal>
+                <img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="IA" class="tech-card-bg">
+                <div class="tech-card-overlay"></div>
+                <div class="tech-card-content">
+                    <div class="tech-badge-pill">Motor principal</div>
+                    <div class="tech-name">Inteligencia Artificial</div>
+                    <div class="tech-category">IA generativa · ML · NLP</div>
+                </div>
+            </div>
+
+            <!-- React Native -->
+            <div class="tech-bento-card" data-reveal>
+                <div class="tech-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+                <div class="tech-name">React Native</div>
+                <div class="tech-category">Apps Móviles</div>
+            </div>
+
+            <!-- Node.js -->
+            <div class="tech-bento-card" data-reveal>
+                <div class="tech-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+                <div class="tech-name">Node.js</div>
+                <div class="tech-category">Backend</div>
+            </div>
+
+            <!-- IoT Médico wide -->
+            <div class="tech-bento-card tech-bento-wide tech-card-with-image" data-reveal>
+                <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="IoT" class="tech-card-bg">
+                <div class="tech-card-overlay"></div>
+                <div class="tech-card-content">
+                    <div class="tech-name">IoMT — Internet of Medical Things</div>
+                    <div class="tech-category">Dispositivos & Sensores Médicos</div>
+                </div>
+            </div>
+
+            <!-- Cloud -->
+            <div class="tech-bento-card" data-reveal>
+                <div class="tech-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg></div>
+                <div class="tech-name">AWS / GCP</div>
+                <div class="tech-category">Cloud</div>
+            </div>
+
+            <!-- Python ML -->
+            <div class="tech-bento-card" data-reveal>
+                <div class="tech-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+                <div class="tech-name">Python & ML</div>
+                <div class="tech-category">IA & Datos</div>
+            </div>
+
+            <!-- PostgreSQL -->
+            <div class="tech-bento-card" data-reveal>
+                <div class="tech-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+                <div class="tech-name">PostgreSQL</div>
+                <div class="tech-category">Base de Datos</div>
+            </div>
+
+            <!-- UX/UI -->
+            <div class="tech-bento-card tech-card-with-image" data-reveal>
+                <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="UX" class="tech-card-bg">
+                <div class="tech-card-overlay"></div>
+                <div class="tech-card-content">
+                    <div class="tech-name">UX / UI Design</div>
+                    <div class="tech-category">Centrado en Personas</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================
+     CTA — Aurora gradient + glass
+========================================================= -->
+<section class="cta-aurora">
+    <div class="cta-orb cta-orb-1"></div>
+    <div class="cta-orb cta-orb-2"></div>
+    <div class="cta-grain"></div>
+    <div class="cta-inner" data-reveal>
+        <div class="cta-eyebrow">¿Tienes un proyecto?</div>
+        <h2 class="cta-h2">Convirtamos tu idea en<br><span class="text-gradient-warm">realidad tecnológica</span></h2>
+        <p class="cta-p">Cuéntanos tu idea y nuestro equipo de expertos te ayudará a convertirla en una solución que impacte vidas.</p>
+        <div class="cta-btns">
+            <a href="contacto.html" class="btn-fill-lg">
+                Conversemos hoy
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/></svg>
+            </a>
+            <a href="proyectos.html" class="btn-ghost-dark">Ver proyectos →</a>
+        </div>
+    </div>
+</section>
+
+<script src="script.js"></script>
+<script src="menu.js"></script>
+<script src="footer.js"></script>
+<script src="whatsapp.js"></script>
+</body>
+</html>
